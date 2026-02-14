@@ -1,0 +1,444 @@
+/* ========== RESET & BASE ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 60%, #f06292 100%);
+  color: #4a1942;
+  position: relative;
+}
+
+/* ========== FLOATING HEARTS BACKGROUND ========== */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  animation: floatUp linear infinite;
+  opacity: 0.5;
+  filter: blur(0.5px);
+  user-select: none;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ========== MUSIC BUTTON ========== */
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(233, 30, 99, 0.25);
+  transition: transform 0.3s ease, background 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music-btn:hover {
+  transform: scale(1.12);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.music-btn.playing {
+  animation: pulseMusic 1.5s ease-in-out infinite;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes pulseMusic {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.music-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 36px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInContent 1.2s ease-out;
+}
+
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== HEADER ========== */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header-heart {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  animation: heartbeat 2s ease-in-out infinite;
+  margin-bottom: 4px;
+}
+
+.title-cursive {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  font-weight: 700;
+  color: #c2185b;
+  text-shadow: 0 2px 12px rgba(194, 24, 91, 0.22);
+  line-height: 1.3;
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.06);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.1);
+  }
+
+  56% {
+    transform: scale(1);
+  }
+}
+
+.subtitle {
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
+  color: #880e4f;
+  margin-top: 8px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* ========== GALLERY ========== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 6px 24px rgba(194, 24, 91, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 3px solid rgba(255, 255, 255, 0.55);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  aspect-ratio: 1 / 1;
+}
+
+.photo-frame:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 14px 36px rgba(194, 24, 91, 0.3);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.photo-frame:hover img {
+  transform: scale(1.08);
+}
+
+.frame-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 8px;
+  background: linear-gradient(transparent, rgba(136, 14, 79, 0.78));
+  color: #fff;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* ========== QUESTION SECTION ========== */
+.question-section {
+  text-align: center;
+  width: 100%;
+  padding: 30px 18px 36px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 28px;
+  box-shadow: 0 8px 36px rgba(194, 24, 91, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.question-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight: 700;
+  color: #ad1457;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.question-sub {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: #880e4f;
+  font-weight: 300;
+  margin-bottom: 26px;
+}
+
+/* ========== BUTTONS ========== */
+.buttons-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  min-height: 80px;
+}
+
+.btn {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  letter-spacing: 0.03em;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn-yes {
+  padding: 16px 42px;
+  font-size: 1.15rem;
+  background: linear-gradient(135deg, #e91e63 0%, #c2185b 50%, #ad1457 100%);
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(233, 30, 99, 0.4);
+  transform-origin: center center;
+}
+
+.btn-yes:hover {
+  background: linear-gradient(135deg, #f06292 0%, #e91e63 50%, #c2185b 100%);
+  box-shadow: 0 8px 30px rgba(233, 30, 99, 0.55);
+}
+
+.btn-yes:active {
+  filter: brightness(1.1);
+}
+
+.btn-no {
+  padding: 14px 34px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.5);
+  color: #880e4f;
+  border: 2px solid rgba(194, 24, 91, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.btn-no:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* Growing pulse animation for Yes button */
+.btn-yes.grow-pulse {
+  animation: growPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes growPop {
+  0% {
+    filter: brightness(1);
+  }
+
+  40% {
+    filter: brightness(1.25);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* ========== CELEBRATION SCREEN ========== */
+.celebration-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 25%, #f48fb1 50%, #e91e63 100%);
+}
+
+.celebration-screen.active {
+  display: flex;
+}
+
+.celebration-content {
+  position: relative;
+  z-index: 210;
+  text-align: center;
+  padding: 28px 20px;
+  max-width: 520px;
+  animation: zoomIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.2) rotate(-5deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.celebration-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(136, 14, 79, 0.45);
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+
+.celebration-message {
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  color: #fce4ec;
+  font-weight: 400;
+  margin-bottom: 22px;
+  text-shadow: 0 2px 10px rgba(136, 14, 79, 0.3);
+}
+
+.celebration-hearts-row {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  animation: heartbeat 2s ease-in-out infinite;
+  letter-spacing: 6px;
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 205;
+  pointer-events: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 400px) {
+  .gallery {
+    gap: 10px;
+  }
+
+  .buttons-container {
+    gap: 14px;
+  }
+
+  .btn-yes {
+    padding: 14px 34px;
+    font-size: 1rem;
+  }
+
+  .btn-no {
+    padding: 12px 26px;
+    font-size: 0.9rem;
+  }
+
+  .main-content {
+    padding: 24px 14px 48px;
+  }
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¿Quieres ser mi San Valentín? 💕</title>
+  <meta name="description" content="Una pregunta muy especial para la persona más especial del mundo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Floating Hearts Background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Music Button -->
+  <button class="music-btn" id="musicBtn" title="Reproducir música">
+    <span class="music-icon" id="musicIcon">🎵</span>
+  </button>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="/viernes13.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main-content" id="mainContent">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-heart">💗</div>
+      <h1 class="title-cursive">Para ti, mi amor</h1>
+      <p class="subtitle">Cada momento a tu lado es un regalo...</p>
+    </header>
+
+    <!-- Photo Gallery -->
+    <section class="gallery">
+      <div class="photo-frame">
+        <img src="/foto1.jpg" alt="Nuestra foto 1" />
+        <span class="frame-caption">Una preciosa noche ✨</span>
+      </div>
+      <div class="photo-frame">
+        <img src="/foto2.jpg" alt="Nuestra foto 2" />
+        <span class="frame-caption">Siempre juntos 💑</span>
+      </div>
+      <div class="photo-frame">
+        <img src="/foto3.jpg" alt="Nuestra foto 3" />
+        <span class="frame-caption">Tu sonrisa lo es todo 😍</span>
+      </div>
+      <div class="photo-frame">
+        <img src="/foto4.jpg" alt="Nuestra foto 4" />
+        <span class="frame-caption">Mi persona favorita 💖</span>
+      </div>
+    </section>
+
+    <!-- Question Section -->
+    <section class="question-section">
+      <h2 class="question-text">¿Quieres ser mi San Valentín?</h2>
+      <p class="question-sub">Solo hay una respuesta correcta... 😏</p>
+      <div class="buttons-container" id="buttonsContainer">
+        <button class="btn btn-yes" id="btnYes">Sí 💖</button>
+        <button class="btn btn-no" id="btnNo">No 😢</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ CELEBRATION SCREEN ============ -->
+  <div class="celebration-screen" id="celebrationScreen">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="celebration-content" id="celebrationContent">
+      <h1 class="celebration-title">¡Sabía que dirías que sí!</h1>
+      <p class="celebration-message">Te amo muchísimo, corazón 💕</p>
+      <div class="celebration-hearts-row">❤️ 💖 💗 💓 💞 💕 💘 💝</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
